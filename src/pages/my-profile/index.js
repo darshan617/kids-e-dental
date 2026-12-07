@@ -10,7 +10,7 @@ const ProfilePage = () => {
   // null = not checked yet (avoids flashing the login message on load)
   const [isLoggedIn, setIsLoggedIn] = useState(null);
   const [showAuthPopup, setShowAuthPopup] = useState(false);
-
+  const [selectedAddressId, setSelectedAddressId] = useState(null);
   const checkLogin = () => setIsLoggedIn(Boolean(Cookies.get("token")));
 
   useEffect(() => {
@@ -78,7 +78,11 @@ const ProfilePage = () => {
             </div>
             <div className="col-xl-9 col-md-12 mt-auto mb-auto">
               <ProfileDetail />
-              <DeliveryAddress type="profile" />
+              <DeliveryAddress
+                type="profile"
+                setSelectedAddressId={setSelectedAddressId}
+                selectedAddressId={selectedAddressId}
+              />
             </div>
           </>
         )}
