@@ -735,7 +735,6 @@
   }
 }
 
-/* Mobile bottom navigation — existing header actions, no duplicate controls */
 .actionBar {
   display: flex;
   align-items: center;
@@ -760,7 +759,40 @@
   }
 }
 
-@media (max-width: 575.98px) {
+.mobileInitial,
+.sidebarAccount,
+.sidebarLogoutItem {
+  display: none;
+}
+
+.productAction {
+  display: none;
+}
+
+.actionBar {
+  --tab-active: #fdcc00;
+}
+
+.homeAction,
+.wishlistAction {
+  display: none;
+}
+
+.desktopLoginBtn {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .mobileAccountBtn {
+    display: none;
+  }
+
+  .desktopLoginBtn {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
   :global(body):has(.pageHeader) {
     padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
@@ -877,15 +909,7 @@
     right: 18px;
     z-index: 999;
   }
-}
 
-.mobileInitial,
-.sidebarAccount,
-.sidebarLogoutItem {
-  display: none;
-}
-
-@media (max-width: 575.98px) {
   .siteMenu > .sidebarAccount {
     display: block;
     padding: 16px 12px;
@@ -998,9 +1022,7 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
-}
 
-@media (max-width: 575.98px) {
   .mobileInitial {
     display: grid;
     place-items: center;
@@ -1022,13 +1044,7 @@
   :global(.stick) .pageHeader {
     top: 0;
   }
-}
 
-.productAction {
-  display: none;
-}
-
-@media (max-width: 575.98px) {
   .actionBar > .productAction {
     display: flex;
     order: 0;
@@ -1051,9 +1067,7 @@
   .searchAction .headBtn {
     flex-shrink: 0;
   }
-}
 
-@media (max-width: 575.98px) {
   .headBtns > .searchAction {
     order: 1;
   }
@@ -1061,24 +1075,11 @@
   .headBtns > :global(.d-xl-none) {
     order: 2;
   }
-}
 
-@media (max-width: 575.98px) {
   .actionBar .userDropdown {
     display: none;
   }
-}
 
-.actionBar {
-  --tab-active: #1a9a3c;
-}
-
-.homeAction,
-.wishlistAction {
-  display: none;
-}
-
-@media (max-width: 575.98px) {
   .actionBar > .homeAction,
   .actionBar > .wishlistAction {
     display: flex;

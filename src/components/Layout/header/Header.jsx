@@ -27,6 +27,8 @@ import { apiSlice } from "@/redux/apiSlice";
 import { useLocation } from "@/custom-hooks/location/Location";
 import { useGetSearchQueryQuery } from "@/redux/apis/searchApi";
 import { useGetCategoryDataQuery } from "@/redux/apis/categoryApi";
+import { CiHeart } from "react-icons/ci";
+import { IoMdHeartEmpty } from "react-icons/io";
 
 const SEARCH_HISTORY_COOKIE = "SH";
 const SEARCH_HISTORY_LIMIT = 5;
@@ -101,7 +103,7 @@ const NAVIGATION_MENU = [
 const USER_MENU_ITEMS = [
   { label: "My Profile", href: "/my-profile", icon: HiOutlineUser },
   { label: "My Orders", href: "/", icon: HiOutlineShoppingBag },
-  { label: "My Wishlist", href: "/my-wishlist", icon: FaRegHeart },
+  { label: "My Wishlist", href: "/my-wishlist", icon: CiHeart },
 ];
 
 const readUserDataFromCookie = () => {
@@ -398,9 +400,6 @@ const Header = () => {
                 </button>
               </div>
 
-              {/* Desktop: Products / Account / Cart in the header.
-                  Mobile (<576px): becomes the fixed bottom tab bar
-                  Home | Products | Cart | Wishlist | Account */}
               <div
                 className={styles.actionBar}
                 aria-label="Account and shopping actions"
@@ -462,7 +461,7 @@ const Header = () => {
                         }
                       }}
                     >
-                      <FaRegHeart size={28} />
+                      <IoMdHeartEmpty size={28} />
                       <span className={styles.mobileLabel}>Wishlist</span>
                     </Link>
                   </div>
@@ -484,7 +483,7 @@ const Header = () => {
                           aria-expanded={userMenuOpen}
                           onClick={() => {
                             if (
-                              window.matchMedia("(max-width: 575.98px)").matches
+                              window.matchMedia("(max-width: 768px)").matches
                             ) {
                               closeUserMenu();
                               router.push("/my-profile");
@@ -566,7 +565,7 @@ const Header = () => {
                     ) : (
                       <>
                         <button
-                          className={`${styles.headBtn} rounded-circle d-sm-none ${activeCls("account")}`}
+                          className={`${styles.headBtn} ${styles.mobileAccountBtn} rounded-circle ${activeCls("account")}`}
                           title="Login"
                           type="button"
                           onClick={() => setIsAuthOpen(true)}
@@ -581,7 +580,7 @@ const Header = () => {
                           <span className={styles.mobileLabel}>Account</span>
                         </button>
                         <button
-                          className={`${styles.loginBtn} ctaBtn d-none d-sm-block`}
+                          className={`${styles.loginBtn} ${styles.desktopLoginBtn} ctaBtn`}
                           title="Login"
                           type="button"
                           onClick={() => setIsAuthOpen(true)}
