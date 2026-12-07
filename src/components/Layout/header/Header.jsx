@@ -17,6 +17,7 @@ import {
   HiOutlineShoppingBag,
   HiOutlineSquares2X2,
   HiOutlineCube,
+  HiOutlineHome,
 } from "react-icons/hi2";
 import Link from "next/link";
 import { useGetCartQuery } from "@/redux/apis/addToCartApi";
@@ -170,6 +171,19 @@ const Header = () => {
   const toggleUserMenu = () => setUserMenuOpen((prev) => !prev);
   const closeUserMenu = () => setUserMenuOpen(false);
 
+  // ---------- Active tab (mobile bottom bar) ----------
+  const isActive = (key) => {
+    const path = router.pathname;
+    if (key === "home") return path === "/";
+    if (key === "products") return path.startsWith("/product");
+    if (key === "cart") return path.startsWith("/my-cart");
+    if (key === "wishlist") return path.startsWith("/my-wishlist");
+    if (key === "account") return path.startsWith("/my-profile");
+    return false;
+  };
+
+  const activeCls = (key) => (isActive(key) ? styles.activeTab : "");
+
   // ---------- Search suggestions (API) ----------
   const { data, isFetching } = useGetSearchQueryQuery(
     { search_query: debounceSearch },
@@ -237,7 +251,9 @@ const Header = () => {
     }
     const closeButton = sidebar.querySelector('[aria-label="Close"]');
     if (!closeButton) return;
-    sidebar.addEventListener("hidden.bs.offcanvas", () => callback?.(), { once: true });
+    sidebar.addEventListener("hidden.bs.offcanvas", () => callback?.(), {
+      once: true,
+    });
     closeButton.click();
   };
 
@@ -381,26 +397,95 @@ const Header = () => {
                   <BsSearch size={28} />
                 </button>
               </div>
-              <div className={styles.actionBar} aria-label="Account and shopping actions">
+
+              {/* Desktop: Products / Account / Cart in the header.
+                  Mobile (<576px): becomes the fixed bottom tab bar
+                  Home | Products | Cart | Wishlist | Account */}
+              <div
+                className={styles.actionBar}
+                aria-label="Account and shopping actions"
+              >
+                {/* HOME (mobile only) */}
+                <div className={styles.homeAction}>
+                  <Link
+                    href="/"
+                    className={`${styles.headBtn} rounded-circle ${activeCls("home")}`}
+                    title="Home"
+                  >
+                    <HiOutlineHome size={28} />
+                    <span className={styles.mobileLabel}>Home</span>
+                  </Link>
+                </div>
+
+                {/* PRODUCTS */}
                 <div className={styles.productAction}>
-                  <Link href="/product-listing" className={`${styles.headBtn} rounded-circle`} title="Products">
+                  <Link
+                    href="/product-listing"
+                    className={`${styles.headBtn} rounded-circle ${activeCls("products")}`}
+                    title="Products"
+                  >
                     <HiOutlineSquares2X2 size={28} />
                     <span className={styles.mobileLabel}>Products</span>
                   </Link>
                 </div>
 
+                {/* CART */}
                 {isIndia && (
-                  <div className={`position-relative ${styles.profileAction}`} ref={userMenuRef}>
+                  <div className={styles.cartAction}>
+                    <Link
+                      href="/my-cart"
+                      className={`${styles.headBtn} rounded-circle position-relative ${activeCls("cart")}`}
+                      title="Cart"
+                    >
+                      {cartItems?.length > 0 && (
+                        <span className={`${styles.badge} bgPrimary`}>
+                          {cartItems?.length}
+                        </span>
+                      )}
+                      <BsCart size={28} />
+                      <span className={styles.mobileLabel}>Cart</span>
+                    </Link>
+                  </div>
+                )}
+
+                {/* WISHLIST (mobile only) */}
+                {isIndia && (
+                  <div className={styles.wishlistAction}>
+                    <Link
+                      href="/my-wishlist"
+                      className={`${styles.headBtn} rounded-circle ${activeCls("wishlist")}`}
+                      title="Wishlist"
+                      onClick={(e) => {
+                        if (!isLoggedIn) {
+                          e.preventDefault();
+                          setIsAuthOpen(true);
+                        }
+                      }}
+                    >
+                      <FaRegHeart size={28} />
+                      <span className={styles.mobileLabel}>Wishlist</span>
+                    </Link>
+                  </div>
+                )}
+
+                {/* ACCOUNT (last = right corner on mobile) */}
+                {isIndia && (
+                  <div
+                    className={`position-relative ${styles.profileAction}`}
+                    ref={userMenuRef}
+                  >
                     {isLoggedIn ? (
                       <>
                         <button
-                          className={`${styles.avatarBtn} bgPrimary rounded-circle`}
+                          className={`${styles.avatarBtn} bgPrimary rounded-circle ${activeCls("account")}`}
                           title={user?.name || "Account"}
                           type="button"
                           aria-haspopup="menu"
                           aria-expanded={userMenuOpen}
                           onClick={() => {
-                            if (window.matchMedia("(max-width: 575.98px)").matches) {
+                            if (
+                              window.matchMedia("(max-width: 575.98px)").matches
+                            ) {
                               closeUserMenu();
                               router.push("/my-profile");
                             } else {
@@ -408,32 +493,49 @@ const Header = () => {
                             }
                           }}
                         >
-                          <span className={styles.desktopInitial}>{userInitial}</span>
-                          <span className={styles.mobileInitial}>{userInitial}</span>
-                          <span className={styles.mobileLabel}>Profile</span>
+                          <span className={styles.desktopInitial}>
+                            {userInitial}
+                          </span>
+                          <span className={styles.mobileInitial}>
+                            {userInitial}
+                          </span>
+                          <span className={styles.mobileLabel}>Account</span>
                         </button>
 
                         {userMenuOpen && (
                           <div className={`${styles.userDropdown}`} role="menu">
                             <div className={`${styles.userDropdownHeader}`}>
-                              <div className={`${styles.userAvatar} .bgPrimary`}>
+                              <div
+                                className={`${styles.userAvatar} .bgPrimary`}
+                              >
                                 <span>{userInitial}</span>
                               </div>
-                              <p className={`${styles.userName}`}>{user?.name}</p>
+                              <p className={`${styles.userName}`}>
+                                {user?.name}
+                              </p>
                             </div>
 
                             <ul className={`${styles.userMenuList}`}>
                               {USER_MENU_ITEMS?.map((item) => {
                                 const Icon = item?.icon;
                                 return (
-                                  <li key={item?.label} className={item.href === "/my-wishlist" ? styles.desktopWishlist : undefined}>
+                                  <li
+                                    key={item?.label}
+                                    className={
+                                      item.href === "/my-wishlist"
+                                        ? styles.desktopWishlist
+                                        : undefined
+                                    }
+                                  >
                                     <Link
                                       href={item?.href || "#"}
                                       className={`${styles.userMenuLink}`}
                                       onClick={closeUserMenu}
                                       role="menuitem"
                                     >
-                                      <span className={`${styles.userMenuIcon}`}>
+                                      <span
+                                        className={`${styles.userMenuIcon}`}
+                                      >
                                         <Icon size={20} />
                                       </span>
                                       <span>{item?.label}</span>
@@ -452,7 +554,9 @@ const Header = () => {
                               >
                                 <HiOutlinePower size={18} />
                                 <span>
-                                  {isLogoutLoading ? "Logging out..." : "Logout"}
+                                  {isLogoutLoading
+                                    ? "Logging out..."
+                                    : "Logout"}
                                 </span>
                               </button>
                             </div>
@@ -462,7 +566,7 @@ const Header = () => {
                     ) : (
                       <>
                         <button
-                          className={`${styles.headBtn} rounded-circle d-sm-none`}
+                          className={`${styles.headBtn} rounded-circle d-sm-none ${activeCls("account")}`}
                           title="Login"
                           type="button"
                           onClick={() => setIsAuthOpen(true)}
@@ -474,7 +578,7 @@ const Header = () => {
                           >
                             <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
                           </svg>
-                          <span className={styles.mobileLabel}>Profile</span>
+                          <span className={styles.mobileLabel}>Account</span>
                         </button>
                         <button
                           className={`${styles.loginBtn} ctaBtn d-none d-sm-block`}
@@ -488,25 +592,8 @@ const Header = () => {
                     )}
                   </div>
                 )}
-
-                {isIndia && (
-                  <div className={styles.cartAction}>
-                    <Link
-                      href="/my-cart"
-                      className={`${styles.headBtn} rounded-circle position-relative`}
-                      title="Cart"
-                    >
-                      {cartItems?.length > 0 && (
-                        <span className={`${styles.badge} bgPrimary`}>
-                          {cartItems?.length}
-                        </span>
-                      )}
-                      <BsCart size={28} />
-                      <span className={styles.mobileLabel}>Cart</span>
-                    </Link>
-                  </div>
-                )}
               </div>
+
               <div className="d-xl-none">
                 <button
                   type="button"
@@ -554,27 +641,28 @@ const Header = () => {
             </div>
 
             <ul className={`${styles.siteMenu} d-xl-flex justify-content-end`}>
-              {isIndia && (
+              {/* My Account section: only when logged in */}
+              {isIndia && isLoggedIn && (
                 <li className={styles.sidebarAccount}>
                   <div className={styles.accountHeading}>My Account</div>
-                  {isLoggedIn && (
-                    <div className={styles.sidebarUser}>
-                      <span className={styles.sidebarAvatar}>{userInitial}</span>
-                      <div className={styles.sidebarUserInfo}>
-                        <small>Welcome,</small>
-                        <strong>{user?.name}</strong>
-                      </div>
+                  <div className={styles.sidebarUser}>
+                    <span className={styles.sidebarAvatar}>{userInitial}</span>
+                    <div className={styles.sidebarUserInfo}>
+                      <small>Welcome,</small>
+                      <strong>{user?.name}</strong>
                     </div>
-                  )}
-                  {USER_MENU_ITEMS.filter((item) => isLoggedIn || item.href !== "/").map((item) => {
+                  </div>
+                  {USER_MENU_ITEMS.map((item) => {
                     const Icon = item.icon;
                     return (
-                      <button key={item.label} type="button"
+                      <button
+                        key={item.label}
+                        type="button"
                         className={styles.sidebarAccountLink}
-                        onClick={() => closeSidebar(() => {
-                          if (isLoggedIn) router.push(item.href);
-                          else setIsAuthOpen(true);
-                        })}>
+                        onClick={() =>
+                          closeSidebar(() => router.push(item.href))
+                        }
+                      >
                         <Icon size={22} />
                         <span>{item.label}</span>
                       </button>
@@ -750,10 +838,11 @@ const Header = () => {
                             {item.name}
                           </span>
                           <span
-                            className={`${styles.suggestType} ${item.type === "product"
-                              ? styles.typeProduct
-                              : styles.typeCategory
-                              }`}
+                            className={`${styles.suggestType} ${
+                              item.type === "product"
+                                ? styles.typeProduct
+                                : styles.typeCategory
+                            }`}
                           >
                             {item.type === "product" ? "Product" : "Category"}
                           </span>

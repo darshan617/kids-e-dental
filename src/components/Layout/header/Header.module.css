@@ -2,12 +2,12 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  transition: all .5s ease;
+  transition: all 0.5s ease;
 }
 
 :global(.stick) .pageHeader {
   top: var(--hTH);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, .1);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* .headTop {
@@ -447,7 +447,6 @@
 }
 
 @media (min-width: 576px) {
-
   .headBtn,
   .loginBtn.headBtn,
   .avatarBtn {
@@ -513,17 +512,17 @@
   }
 
   .siteMenu {
-    &>li {
+    & > li {
       padding: 0 0.5vw;
     }
 
-    &>li>a {
+    & > li > a {
       padding: 0.75rem 0.833vw;
       position: relative;
       z-index: 1;
     }
 
-    &>li>a[role="button"]:before {
+    & > li > a[role="button"]:before {
       content: "";
       width: 100%;
       height: 300%;
@@ -534,7 +533,7 @@
       z-index: -1;
     }
 
-    &>li:hover>a[role="button"]:before {
+    & > li:hover > a[role="button"]:before {
       display: block;
     }
 
@@ -616,12 +615,12 @@
     height: 100%;
     padding: 45px 0 40px;
 
-    &>li {
+    & > li {
       padding: 0.5vw;
       border-bottom: 1px solid #eee;
     }
 
-    &>li>a {
+    & > li > a {
       text-transform: uppercase;
       font-weight: 600;
       padding: 0.75rem 0.833vw;
@@ -629,7 +628,7 @@
       z-index: 1;
     }
 
-    &>li>a[role="button"]:after {
+    & > li > a[role="button"]:after {
       content: "";
       width: 0.8rem;
       aspect-ratio: 1;
@@ -639,13 +638,14 @@
       top: 0;
       bottom: 0;
       margin: auto;
-      background: url("data:image/svg+xml,<svg viewBox='0 0 7 12' xmlns='http://www.w3.org/2000/svg'><path d='M4.94626 6.00001L0.873012 1.92701C0.734678 1.78851 0.663845 1.61443 0.660512 1.40476C0.657345 1.19526 0.728178 1.01801 0.873012 0.873012C1.01801 0.728178 1.19368 0.655762 1.40001 0.655762C1.60634 0.655762 1.78201 0.728178 1.92701 0.873012L6.42126 5.36726C6.51476 5.46093 6.58076 5.55968 6.61926 5.66351C6.65776 5.76735 6.67701 5.87951 6.67701 6.00001C6.67701 6.12051 6.65776 6.23268 6.61926 6.33651C6.58076 6.44035 6.51476 6.5391 6.42126 6.63276L1.92701 11.127C1.78851 11.2653 1.61443 11.3362 1.40476 11.3395C1.19526 11.3427 1.01801 11.2718 0.873012 11.127C0.728178 10.982 0.655762 10.8063 0.655762 10.6C0.655762 10.3937 0.728178 10.218 0.873012 10.073L4.94626 6.00001Z' fill='%231A1A1A'/></svg>") no-repeat center;
+      background: url("data:image/svg+xml,<svg viewBox='0 0 7 12' xmlns='http://www.w3.org/2000/svg'><path d='M4.94626 6.00001L0.873012 1.92701C0.734678 1.78851 0.663845 1.61443 0.660512 1.40476C0.657345 1.19526 0.728178 1.01801 0.873012 0.873012C1.01801 0.728178 1.19368 0.655762 1.40001 0.655762C1.60634 0.655762 1.78201 0.728178 1.92701 0.873012L6.42126 5.36726C6.51476 5.46093 6.58076 5.55968 6.61926 5.66351C6.65776 5.76735 6.67701 5.87951 6.67701 6.00001C6.67701 6.12051 6.65776 6.23268 6.61926 6.33651C6.58076 6.44035 6.51476 6.5391 6.42126 6.63276L1.92701 11.127C1.78851 11.2653 1.61443 11.3362 1.40476 11.3395C1.19526 11.3427 1.01801 11.2718 0.873012 11.127C0.728178 10.982 0.655762 10.8063 0.655762 10.6C0.655762 10.3937 0.728178 10.218 0.873012 10.073L4.94626 6.00001Z' fill='%231A1A1A'/></svg>")
+        no-repeat center;
       background-size: contain;
       transition: all 0.5s ease;
       transform: rotate(90deg);
     }
 
-    &>li>a[aria-expanded="true"]:after {
+    & > li > a[aria-expanded="true"]:after {
       transform: rotate(-90deg);
     }
   }
@@ -672,7 +672,7 @@
     }
   }
 
-  .siteMenu>li>a[role="button"] {
+  .siteMenu > li > a[role="button"] {
     padding-right: 1rem;
     position: relative;
   }
@@ -687,23 +687,24 @@
 
   .siteMenu .subMenuBtn {
     font-weight: 600;
-    padding: .75rem 0;
+    padding: 0.75rem 0;
     display: block;
     position: relative;
 
     &:after {
-      content: '';
-      width: .8rem;
+      content: "";
+      width: 0.8rem;
       aspect-ratio: 1;
       display: block;
       position: absolute;
-      right: .5rem;
+      right: 0.5rem;
       top: 0;
       bottom: 0;
       margin: auto;
-      background: url("data:image/svg+xml,<svg viewBox='0 0 7 12' xmlns='http://www.w3.org/2000/svg'><path d='M4.94626 6.00001L0.873012 1.92701C0.734678 1.78851 0.663845 1.61443 0.660512 1.40476C0.657345 1.19526 0.728178 1.01801 0.873012 0.873012C1.01801 0.728178 1.19368 0.655762 1.40001 0.655762C1.60634 0.655762 1.78201 0.728178 1.92701 0.873012L6.42126 5.36726C6.51476 5.46093 6.58076 5.55968 6.61926 5.66351C6.65776 5.76735 6.67701 5.87951 6.67701 6.00001C6.67701 6.12051 6.65776 6.23268 6.61926 6.33651C6.58076 6.44035 6.51476 6.5391 6.42126 6.63276L1.92701 11.127C1.78851 11.2653 1.61443 11.3362 1.40476 11.3395C1.19526 11.3427 1.01801 11.2718 0.873012 11.127C0.728178 10.982 0.655762 10.8063 0.655762 10.6C0.655762 10.3937 0.728178 10.218 0.873012 10.073L4.94626 6.00001Z' fill='%231A1A1A'/></svg>")no-repeat center;
+      background: url("data:image/svg+xml,<svg viewBox='0 0 7 12' xmlns='http://www.w3.org/2000/svg'><path d='M4.94626 6.00001L0.873012 1.92701C0.734678 1.78851 0.663845 1.61443 0.660512 1.40476C0.657345 1.19526 0.728178 1.01801 0.873012 0.873012C1.01801 0.728178 1.19368 0.655762 1.40001 0.655762C1.60634 0.655762 1.78201 0.728178 1.92701 0.873012L6.42126 5.36726C6.51476 5.46093 6.58076 5.55968 6.61926 5.66351C6.65776 5.76735 6.67701 5.87951 6.67701 6.00001C6.67701 6.12051 6.65776 6.23268 6.61926 6.33651C6.58076 6.44035 6.51476 6.5391 6.42126 6.63276L1.92701 11.127C1.78851 11.2653 1.61443 11.3362 1.40476 11.3395C1.19526 11.3427 1.01801 11.2718 0.873012 11.127C0.728178 10.982 0.655762 10.8063 0.655762 10.6C0.655762 10.3937 0.728178 10.218 0.873012 10.073L4.94626 6.00001Z' fill='%231A1A1A'/></svg>")
+        no-repeat center;
       background-size: contain;
-      transition: all .3s ease;
+      transition: all 0.3s ease;
       transform: rotate(0deg);
     }
 
@@ -728,7 +729,7 @@
   }
 
   .siteMenu {
-    &>li {
+    & > li {
       padding: 0.25rem 0.5rem;
     }
   }
@@ -738,7 +739,7 @@
 .actionBar {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: 0.5rem;
 }
 
 .mobileLabel,
@@ -772,13 +773,13 @@
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
     background: #fff;
     border-top: 1px solid #e8e8e8;
-    box-shadow: 0 -4px 18px rgba(0, 0, 0, .09);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.09);
     justify-content: space-around;
     gap: 0;
     z-index: 20;
   }
 
-  .actionBar>div {
+  .actionBar > div {
     flex: 1;
     display: flex;
     justify-content: center;
@@ -856,7 +857,7 @@
     display: block;
   }
 
-  .siteMenu .mobileWishlist>a {
+  .siteMenu .mobileWishlist > a {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -878,7 +879,6 @@
   }
 }
 
-
 .mobileInitial,
 .sidebarAccount,
 .sidebarLogoutItem {
@@ -886,7 +886,7 @@
 }
 
 @media (max-width: 575.98px) {
-  .siteMenu>.sidebarAccount {
+  .siteMenu > .sidebarAccount {
     display: block;
     padding: 16px 12px;
     margin-top: 0;
@@ -962,7 +962,7 @@
     background: #f5f5f5;
   }
 
-  .siteMenu>.sidebarLogoutItem {
+  .siteMenu > .sidebarLogoutItem {
     display: block;
     padding: 16px 12px;
     margin-top: 15px;
@@ -984,7 +984,9 @@
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background .2s ease, color .2s ease;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
   }
 
   .sidebarLogoutBtn:hover {
@@ -993,7 +995,7 @@
   }
 
   .sidebarLogoutBtn:disabled {
-    opacity: .6;
+    opacity: 0.6;
     cursor: not-allowed;
   }
 }
@@ -1027,7 +1029,7 @@
 }
 
 @media (max-width: 575.98px) {
-  .actionBar>.productAction {
+  .actionBar > .productAction {
     display: flex;
     order: 0;
   }
@@ -1049,22 +1051,66 @@
   .searchAction .headBtn {
     flex-shrink: 0;
   }
-
 }
 
 @media (max-width: 575.98px) {
-  .headBtns>.searchAction {
+  .headBtns > .searchAction {
     order: 1;
   }
 
-  .headBtns> :global(.d-xl-none) {
+  .headBtns > :global(.d-xl-none) {
     order: 2;
   }
 }
 
-
 @media (max-width: 575.98px) {
   .actionBar .userDropdown {
     display: none;
+  }
+}
+
+.actionBar {
+  --tab-active: #1a9a3c;
+}
+
+.homeAction,
+.wishlistAction {
+  display: none;
+}
+
+@media (max-width: 575.98px) {
+  .actionBar > .homeAction,
+  .actionBar > .wishlistAction {
+    display: flex;
+  }
+
+  .actionBar > .homeAction {
+    order: 0;
+  }
+  .actionBar > .productAction {
+    order: 1;
+  }
+  .actionBar > .cartAction {
+    order: 2;
+  }
+  .actionBar > .wishlistAction {
+    order: 3;
+  }
+  .actionBar > .profileAction {
+    order: 4;
+  }
+
+  /* ACTIVE TAB */
+  .actionBar .activeTab,
+  .actionBar .activeTab .mobileLabel {
+    color: var(--tab-active) !important;
+  }
+
+  .actionBar .activeTab .mobileLabel {
+    font-weight: 600;
+  }
+
+  .actionBar .activeTab .mobileInitial {
+    box-shadow: 0 0 0 2px var(--tab-active);
   }
 }
