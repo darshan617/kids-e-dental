@@ -30,6 +30,22 @@ const checkoutApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ["checkout"],
     }),
+    proceedToPayment: builder.mutation({
+      query: ({ body }) => ({
+        url: "/proceed-to-payment",
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["checkout"],
+    }),
+    verifyPayment: builder.mutation({
+      query: ({ body }) => ({
+        url: "/payment/verify",
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["checkout"],
+    }),
   }),
 });
 
@@ -37,4 +53,6 @@ export const {
   useGetBuyNowQuery,
   useUpdateCheckoutMutation,
   useRemoveCheckoutItemMutation,
+  useProceedToPaymentMutation,
+  useVerifyPaymentMutation,
 } = checkoutApi;

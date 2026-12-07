@@ -30,6 +30,8 @@ const DeliveryAddress = ({
   showAddressForm,
   refetchCartData,
   handleChangeDeliveryAddress,
+  selectedAddressId,
+  setSelectedAddressId,
 }) => {
   const [localShowForm, setLocalShowForm] = useState(false);
   const {
@@ -47,7 +49,7 @@ const DeliveryAddress = ({
   const setFormVisible = isControlled ? setShowAddressForm : setLocalShowForm;
 
   const [addresses, setAddresses] = useState([]);
-  const [selectedAddressId, setSelectedAddressId] = useState(null);
+
   const [deliveryAddressId, setDeliveryAddressId] = useState(null);
   const [editingAddress, setEditingAddress] = useState(null);
   const [showEditPopup, setShowEditPopup] = useState(false);
@@ -102,7 +104,6 @@ const DeliveryAddress = ({
   const openChangeAddress = () => {
     setSelectedAddressId(deliveryAddressId ?? addresses[0]?.id ?? null);
     setShowAllAddresses(true);
-    handleChangeDeliveryAddress?.();
   };
 
   const handleSelect = (id) => {
