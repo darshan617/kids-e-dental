@@ -68,6 +68,8 @@ const AuthPopup = ({ isOpen = false, onClose, initialMode = "login" }) => {
   // signup fields
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  console.log(email);
+
   const [number, setNumber] = useState("");
   const [password, setPassword] = useState("");
   const [showSignupPwd, setShowSignupPwd] = useState(false);
@@ -143,10 +145,6 @@ const AuthPopup = ({ isOpen = false, onClose, initialMode = "login" }) => {
   const handleSignup = async (e) => {
     e.preventDefault();
     setError("");
-    if (password.length < 6) {
-      showToast("Password must be at least 6 characters", "error");
-      return;
-    }
 
     try {
       const response = await register({
@@ -154,8 +152,6 @@ const AuthPopup = ({ isOpen = false, onClose, initialMode = "login" }) => {
           name,
           number,
           email,
-          password,
-          password_confirmation: password,
         },
       }).unwrap();
 
@@ -188,34 +184,16 @@ const AuthPopup = ({ isOpen = false, onClose, initialMode = "login" }) => {
       const response = await login({
         body: {
           email: loginEmail,
-          password: loginPassword,
         },
       }).unwrap();
-
-      const userData = response?.user;
-      const token = response?.token;
-
-      if (userData) {
-        Cookies.set("userData", JSON.stringify(userData), {
-          expires: 7,
-          sameSite: "Lax",
-        });
-      }
-
-      if (token) {
-        Cookies.set("token", token, {
-          expires: 7,
-          sameSite: "Lax",
-        });
-      }
 
       dispatch(apiSlice.util.invalidateTags(["Cart"]));
       showToast(response?.message || "Logged in successfully", "success");
 
-      setLoginEmail("");
       setLoginPassword("");
       setShowLoginPwd(false);
-      onClose?.();
+      setOtpEmail(loginEmail);
+      setMode("otp");
     } catch (err) {
       console.error("Login failed:", err);
       showError(err, "Login failed. Please try again.");
@@ -386,7 +364,7 @@ const AuthPopup = ({ isOpen = false, onClose, initialMode = "login" }) => {
                     required
                   />
                 </div>
-                <div className="col-12">
+                {/* <div className="col-12">
                   <div className="position-relative">
                     <input
                       type={showLoginPwd ? "text" : "password"}
@@ -420,7 +398,7 @@ const AuthPopup = ({ isOpen = false, onClose, initialMode = "login" }) => {
                       Forgot Password?
                     </a>
                   </small>
-                </div>
+                </div> */}
 
                 <ErrorMessage message={error} />
 
@@ -500,34 +478,6 @@ const AuthPopup = ({ isOpen = false, onClose, initialMode = "login" }) => {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                   />
-                </div>
-                <div className="col-12">
-                  <div className="position-relative">
-                    <input
-                      type={showSignupPwd ? "text" : "password"}
-                      className="form-control"
-                      name="password"
-                      id="signupPasswordInput"
-                      placeholder="Password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                    />
-                    <button
-                      type="button"
-                      className={styles.passwordBtn}
-                      id="signupPswdSH"
-                      aria-label={
-                        showSignupPwd ? "Hide password" : "Show password"
-                      }
-                      onClick={() => setShowSignupPwd(!showSignupPwd)}
-                    >
-                      {showSignupPwd ? <FaRegEye /> : <FaRegEyeSlash />}
-                    </button>
-                  </div>
-                  <small className={styles.note}>
-                    Note: Minimum 6 characters required
-                  </small>
                 </div>
 
                 <ErrorMessage message={error} />
