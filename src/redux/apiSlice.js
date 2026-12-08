@@ -13,7 +13,6 @@ export const apiSlice = createApi({
       headers.set("Accept", "application/json");
 
       const token = Cookies.get("token");
-      console.log(token, "✌️");
 
       if (token) {
         try {
